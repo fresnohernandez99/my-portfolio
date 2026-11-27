@@ -20,7 +20,9 @@ $(document).ready(function() {
         opener: function(openerElement) {
         // openerElement is the element on which popup was initialized, in this case its <a> tag
         // you don't need to add "opener" option if this code matches your needs, it's defailt one.
-        return openerElement.is('img') ? openerElement : openerElement.find('img');
+        // Hidden gallery items have no thumbnail of their own: use the visible one in the same card.
+        var image = openerElement.is('img') ? openerElement : openerElement.find('img');
+        return image.length ? image : openerElement.closest('.projects-thumb').find('img').first();
         }
       }
     });
